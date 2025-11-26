@@ -1,0 +1,30 @@
+def main():
+    print('Calcul entre 1 et 100 :')
+    selection = input("Choisis une opération (+, -, *, /) : ").strip()
+    if selection not in ('+', '-', '*', '/'):
+        print('Opération invalide.')
+        return
+
+    try:
+        a = int(input('Donne ton premier chiffre : '))
+        b = int(input('Donne ton deuxième chiffre : '))
+    except ValueError:
+        print('Entrée non numérique.')
+        return
+
+    if selection == '+':
+        resultat = a + b
+    elif selection == '-':
+        resultat = a - b
+    elif selection == '*':
+        resultat = a * b
+    else:  # division
+        if b == 0:
+            print("Impossible de diviser par zéro.")
+            return
+        resultat = a / b
+
+    print('Le résultat est', resultat)
+
+if __name__ == "__main__":
+    main()
